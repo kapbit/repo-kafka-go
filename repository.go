@@ -1,4 +1,6 @@
-// Package repokafka provides a Kafka-based backend for the repo.Repository.
+// Package repokafka implements a Kafka-backed storage for the Kapbit repository.
+// It leverages Kafka's partitioned log and transactional support to provide
+// atomic and durable storage for events and checkpoints.
 package repokafka
 
 import (
@@ -6,7 +8,6 @@ import (
 	"fmt"
 	"log/slog"
 
-	"github.com/kapbit/kapbit-go/support/log"
 	"github.com/kapbit/repo-go"
 	prtn "github.com/kapbit/repo-kafka-go/partition"
 	bhdlr "github.com/kapbit/repo-kafka-go/partition/batch_handler"
@@ -14,10 +15,10 @@ import (
 	wwrk "github.com/kapbit/repo-kafka-go/partition/write_worker"
 )
 
-// New creates a new Kafka-backed repository.
-func New(ctx context.Context, opts ...SetOption) (
-	*repo.Repository, error,
-) {
+// New initializes and returns a new repo.Repository backed by Kafka.
+// It sets up the underlying partition client, write workers, and factory
+// components required to communicate with the Kafka cluster.
+func New(ctx context.Context, opts ...SetOption) (*repo.Repository, error) {
 	o := DefaultOptions()
 	if err := Apply(&o, opts...); err != nil {
 		return nil, err
@@ -27,8 +28,8 @@ func New(ctx context.Context, opts ...SetOption) (
 		return nil, fmt.Errorf("apply common options: %w", err)
 	}
 	var (
-		logger = slog.New(log.NewUniqueHandler(o.Logger.Handler())).
-			With("app", "kapbit", "mod", "repo-kafka-go", "node-id", o.NodeID)
+		logger = o.Logger.With("app", "kapbit", "mod", "repo-kafka-go",
+			"node-id", o.NodeID)
 		adminFactory    = KafkaAdminFactory{ConfigMap: o.KafkaAdminConfigMap}
 		consumerFactory = KafkaConsumerFactory{ConfigMap: o.KafkaConsumerConfigMap}
 		handlerFactory  = BatchHandlerFactory{
@@ -48,7 +49,7 @@ func New(ctx context.Context, opts ...SetOption) (
 		makeOptions(logger, prtn.WithLogger, o.Client)...,
 	)
 	if err != nil {
-		return nil, fmt.Errorf("init partition client: %w", err)
+		return nil, fmt.Errorf("init client: %w", err)
 	}
 	return repo.New(ctx, client, makeOptions(logger, repo.WithLogger, o.Repo)...)
 }

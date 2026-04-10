@@ -29,6 +29,24 @@ type Options struct {
 	KafkaConsumerConfigMap kafka.ConfigMap
 }
 
+// Validate validates the Options.
+func (o *Options) Validate() error {
+	if o.NodeID == "" {
+		return errors.New("NodeID is required")
+	}
+	// Common options are validated in New() when applied.
+	if b, _ := o.KafkaAdminConfigMap.Get("bootstrap.servers", ""); b == "" {
+		return errors.New("KafkaAdminConfigMap: bootstrap.servers is required")
+	}
+	if b, _ := o.KafkaProducerConfigMap.Get("bootstrap.servers", ""); b == "" {
+		return errors.New("KafkaProducerConfigMap: bootstrap.servers is required")
+	}
+	if b, _ := o.KafkaConsumerConfigMap.Get("bootstrap.servers", ""); b == "" {
+		return errors.New("KafkaConsumerConfigMap: bootstrap.servers is required")
+	}
+	return nil
+}
+
 // DefaultOptions returns the default Options.
 func DefaultOptions() Options {
 	return Options{
@@ -161,22 +179,4 @@ func WithBootstrapServers(boostrapServers string) SetOption {
 		o.KafkaProducerConfigMap["bootstrap.servers"] = boostrapServers
 		o.KafkaConsumerConfigMap["bootstrap.servers"] = boostrapServers
 	}
-}
-
-// Validate validates the Options.
-func (o *Options) Validate() error {
-	if o.NodeID == "" {
-		return errors.New("NodeID is required")
-	}
-	// Common options are validated in New() when applied.
-	if b, _ := o.KafkaAdminConfigMap.Get("bootstrap.servers", ""); b == "" {
-		return errors.New("KafkaAdminConfigMap: bootstrap.servers is required")
-	}
-	if b, _ := o.KafkaProducerConfigMap.Get("bootstrap.servers", ""); b == "" {
-		return errors.New("KafkaProducerConfigMap: bootstrap.servers is required")
-	}
-	if b, _ := o.KafkaConsumerConfigMap.Get("bootstrap.servers", ""); b == "" {
-		return errors.New("KafkaConsumerConfigMap: bootstrap.servers is required")
-	}
-	return nil
 }

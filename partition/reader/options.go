@@ -12,6 +12,18 @@ type Options struct {
 	KafkaConsumerQueryWatermarksTimeout time.Duration
 }
 
+func (o Options) Validate() error {
+	if o.KafkaConsumerPollTimeout <= 0 {
+		return fmt.Errorf("PollTimeout must be a positive duration, got %v",
+			o.KafkaConsumerPollTimeout)
+	}
+	if o.KafkaConsumerQueryWatermarksTimeout <= 0 {
+		return fmt.Errorf("QueryEndOffsetTimeout must be a positive duration, got %v",
+			o.KafkaConsumerQueryWatermarksTimeout)
+	}
+	return nil
+}
+
 func DefaultOptions() Options {
 	return Options{
 		Logger:                              slog.Default(),
@@ -47,16 +59,4 @@ func WithKafkaConsumerQueryWatermarksTimeout(timeout time.Duration) SetOption {
 	return func(opts *Options) {
 		opts.KafkaConsumerQueryWatermarksTimeout = timeout
 	}
-}
-
-func (o Options) Validate() error {
-	if o.KafkaConsumerPollTimeout <= 0 {
-		return fmt.Errorf("PollTimeout must be a positive duration, got %v",
-			o.KafkaConsumerPollTimeout)
-	}
-	if o.KafkaConsumerQueryWatermarksTimeout <= 0 {
-		return fmt.Errorf("QueryEndOffsetTimeout must be a positive duration, got %v",
-			o.KafkaConsumerQueryWatermarksTimeout)
-	}
-	return nil
 }

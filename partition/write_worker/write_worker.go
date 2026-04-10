@@ -1,3 +1,5 @@
+// Package writeworker provides a worker implementation that manages write
+// operations for a specific partition.
 package writeworker
 
 import (

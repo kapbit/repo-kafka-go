@@ -6,6 +6,7 @@ import (
 	"github.com/confluentinc/confluent-kafka-go/v2/kafka"
 )
 
+// KafkaProducer is an interface for a Kafka producer with transactional support.
 type KafkaProducer interface {
 	InitTransactions(ctx context.Context) error
 
@@ -20,6 +21,7 @@ type KafkaProducer interface {
 	Close()
 }
 
+// KafkaProducerFactory is a factory for creating KafkaProducer instances.
 type KafkaProducerFactory interface {
 	Create(txnlID string) (KafkaProducer, error)
 }

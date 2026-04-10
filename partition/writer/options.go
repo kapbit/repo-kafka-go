@@ -16,21 +16,16 @@ func DefaultOptions() Options {
 
 type SetOption func(o *Options)
 
-func Apply(o *Options, opts ...SetOption) error {
+func Apply(o *Options, opts ...SetOption) {
 	for _, opt := range opts {
 		if opt != nil {
 			opt(o)
 		}
 	}
-	return o.Validate()
 }
 
 func WithLogger(logger *slog.Logger) SetOption {
 	return func(o *Options) {
 		o.Logger = logger
 	}
-}
-
-func (o Options) Validate() error {
-	return nil
 }

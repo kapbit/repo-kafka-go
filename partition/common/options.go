@@ -18,6 +18,23 @@ type Options struct {
 	TransactionalIDPrefix string
 }
 
+// Validate validates the Options.
+func (o *Options) Validate() error {
+	if o.ServiceBundle == "" {
+		return fmt.Errorf("ServiceBundle cannot be empty")
+	}
+	if o.EventsTopic == "" {
+		return fmt.Errorf("EventsTopic cannot be empty")
+	}
+	if o.CheckpointsTopic == "" {
+		return fmt.Errorf("CheckpointsTopic cannot be empty")
+	}
+	if o.EventsTopic == o.CheckpointsTopic {
+		return fmt.Errorf("EventsTopic and CheckpointsTopic must be different")
+	}
+	return nil
+}
+
 // DefaultOptions returns the default Options.
 func DefaultOptions() Options {
 	return Options{
@@ -64,21 +81,4 @@ func WithCheckpointsTopic(checkpointsTopic string) SetOption {
 // WithTransactionalIDPrefix sets the TransactionalIDPrefix option.
 func WithTransactionalIDPrefix(prefix string) SetOption {
 	return func(o *Options) { o.TransactionalIDPrefix = prefix }
-}
-
-// Validate validates the Options.
-func (o *Options) Validate() error {
-	if o.ServiceBundle == "" {
-		return fmt.Errorf("ServiceBundle cannot be empty")
-	}
-	if o.EventsTopic == "" {
-		return fmt.Errorf("EventsTopic cannot be empty")
-	}
-	if o.CheckpointsTopic == "" {
-		return fmt.Errorf("CheckpointsTopic cannot be empty")
-	}
-	if o.EventsTopic == o.CheckpointsTopic {
-		return fmt.Errorf("EventsTopic and CheckpointsTopic must be different")
-	}
-	return nil
 }

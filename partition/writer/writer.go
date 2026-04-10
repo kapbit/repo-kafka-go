@@ -1,3 +1,5 @@
+// Package writer provides a high-level API for writing data to a partitioned
+// repository.
 package writer
 
 import (
@@ -11,10 +13,8 @@ import (
 	"github.com/kapbit/repo-kafka-go/partition/common"
 )
 
-type WriteWorkerFactory interface {
-	Create(nodeID string, partition int) (WriteWorker, error)
-}
-
+// Writer manages a collection of partition workers for writing events and
+// checkpoints.
 type Writer struct {
 	ctx       context.Context
 	cancel    context.CancelFunc
@@ -28,15 +28,12 @@ type Writer struct {
 	throttler *support.Throttler[int]
 }
 
+// New creates a new Writer and initializes its partition workers.
 func New(nodeID string, cm common.Options, partitionCount int,
 	factory WriteWorkerFactory, opts ...SetOption,
-) (
-	*Writer, error,
-) {
+) (*Writer, error) {
 	o := DefaultOptions()
-	if err := Apply(&o, opts...); err != nil {
-		return nil, err
-	}
+	Apply(&o, opts...)
 
 	var (
 		ctx, cancel = context.WithCancel(context.Background())
@@ -66,6 +63,7 @@ func New(nodeID string, cm common.Options, partitionCount int,
 	return writer, nil
 }
 
+// WriteEvent enqueues an event record for the specified partition.
 func (w *Writer) WriteEvent(ctx context.Context, partition int,
 	record evs.EventRecord,
 ) (offset int64, err error) {
@@ -77,6 +75,7 @@ func (w *Writer) WriteEvent(ctx context.Context, partition int,
 	return w.write(ctx, partition, req)
 }
 
+// WriteCheckpoint enqueues a checkpoint for the specified partition.
 func (w *Writer) WriteCheckpoint(ctx context.Context, partition int,
 	chpt int64,
 ) (err error) {
@@ -89,6 +88,7 @@ func (w *Writer) WriteCheckpoint(ctx context.Context, partition int,
 	return
 }
 
+// Ready returns true if the worker for the given partition is initialized and healthy.
 func (w *Writer) Ready(partition int) bool {
 	if partition < 0 || partition >= len(w.workers) {
 		return false
@@ -96,6 +96,7 @@ func (w *Writer) Ready(partition int) bool {
 	return w.workers[partition].Err() == nil
 }
 
+// Close stops all workers and releases resources.
 func (w *Writer) Close(ctx context.Context) error {
 	w.closeOnce.Do(
 		func() {

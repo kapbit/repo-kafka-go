@@ -1,3 +1,4 @@
+// Package reader provides an implementation of a log record reader for Kafka.
 package reader
 
 import (
@@ -11,6 +12,8 @@ import (
 	"github.com/kapbit/repo-kafka-go/partition/common"
 )
 
+// Reader implements logstore.Reader for a specific partition of a Kafka-based
+// repository.
 type Reader struct {
 	logger    *slog.Logger
 	partition int
@@ -25,6 +28,7 @@ type Reader struct {
 	queryEndOffsetTimeoutMs int
 }
 
+// New creates a new Reader instance for the given partition.
 func New(nodeID string, partition int, cm common.Options,
 	factory KafkaConsumerFactory, opts ...SetOption,
 ) (

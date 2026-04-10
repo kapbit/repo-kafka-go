@@ -1,3 +1,5 @@
+// Package batchhandler provides an implementation of a batch processor that
+// uses Kafka transactions to ensure atomic writes.
 package batchhandler
 
 import (
@@ -14,6 +16,7 @@ import (
 	wrtr "github.com/kapbit/repo-kafka-go/partition/writer"
 )
 
+// BatchHandler processes batches of write requests using Kafka transactions.
 type BatchHandler struct {
 	logger    *slog.Logger
 	partition int
@@ -27,6 +30,7 @@ type BatchHandler struct {
 	txActive  atomic.Bool
 }
 
+// New creates a new BatchHandler instance.
 func New(ctx context.Context, nodeID string, partition int, txnID string,
 	cm common.Options, factory KafkaProducerFactory,
 	opts ...SetOption,
@@ -55,6 +59,7 @@ func New(ctx context.Context, nodeID string, partition int, txnID string,
 	return
 }
 
+// HandleBatch processes a batch of write requests within a single Kafka transaction.
 func (h *BatchHandler) HandleBatch(ctx context.Context, batch []wrtr.WriteRequest) (
 	err error,
 ) {
@@ -90,6 +95,7 @@ func (h *BatchHandler) HandleBatch(ctx context.Context, batch []wrtr.WriteReques
 	return nil
 }
 
+// Close releases the underlying Kafka producer resources.
 func (h *BatchHandler) Close(ctx context.Context) error {
 	if h.txActive.Load() {
 		_ = h.producer.AbortTransaction(ctx)
