@@ -1,19 +1,16 @@
 # repo-kafka-go
 
-`repo-kafka-go` provides a Kafka-based backend for the 
-[repo-go](https://github.com/kapbit/repo-go) `Repository`, offering 
-a robust, partition-oriented event store specifically designed for use with 
-[Kapbit](https://github.com/kapbit/kapbit-go).
+`repo-kafka` provides a Kafka based repository for [Kapbit](https://github.com/kapbit/kapbit-go).
 
 ## Features
 
-- **Kafka-Backed Storage**: Leverages Kafka for durable, scalable event logging.
-- **Partition Management**: Organizes data across Kafka partitions, mapping them
+- Kafka-Backed Storage: Leverages Kafka for durable, scalable event logging.
+- Partition Management: Organizes data across Kafka partitions, mapping them
   to repository partitions.
-- **Transactional Support**: Uses Kafka transactions for atomic writes.
-- **Fencing**: Implements writer fencing to ensure only one active writer can 
+- Transactional Support: Uses Kafka transactions for atomic writes.
+- Fencing: Implements writer fencing to ensure only one active writer can 
   append to a partition at a time, preventing split-brain scenarios.
-- **Batch Handling**: Efficiently handles event batches for high-throughput 
+- Batch Handling: Efficiently handles event batches for high-throughput 
   scenarios.
 
 ## Usage
@@ -38,7 +35,7 @@ func main() {
     }
     defer repo.Close(ctx)
 
-    // Use the repository as defined in repo-go...
+    // Use the repository...
 }
 ```
 
@@ -58,7 +55,8 @@ Key options include:
 - `WithBatchHandler(opts ...bhdlr.SetOption)`: Configures the batch processing 
   of events.
 
-Refer to [options.go](options.go) for a full list of available options and their default values.
+Refer to [options.go](options.go) for a full list of available options and their 
+default values.
 
 ## Testing
 

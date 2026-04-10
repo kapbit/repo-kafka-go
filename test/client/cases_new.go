@@ -8,7 +8,7 @@ import (
 	"github.com/kapbit/repo-kafka-go/partition"
 	"github.com/kapbit/repo-kafka-go/partition/common"
 	"github.com/kapbit/repo-kafka-go/test"
-	"github.com/kapbit/repo-kafka-go/test/mocks"
+	"github.com/kapbit/repo-kafka-go/test/mock"
 	"github.com/ymz-ncnk/mok"
 )
 
@@ -16,7 +16,7 @@ func CaseClientDiscoverPartitionsAdminError(t *testing.T) NewClientTestCase {
 	name := "Should return error if admin client creation fails"
 
 	var (
-		af       = mocks.NewKafkaAdminFactoryMock()
+		af       = mock.NewKafkaAdminFactoryMock()
 		topics   = common.DefaultOptions()
 		adminErr = fmt.Errorf("admin creation failed")
 	)
@@ -46,8 +46,8 @@ func CaseClientDiscoverPartitionsMetadataError(t *testing.T) NewClientTestCase {
 	name := "Should return error if GetMetadata fails"
 
 	var (
-		admin       = mocks.NewKafkaAdminMock()
-		af          = mocks.NewKafkaAdminFactoryMock()
+		admin       = mock.NewKafkaAdminMock()
+		af          = mock.NewKafkaAdminFactoryMock()
 		topics      = common.DefaultOptions()
 		metadataErr = kafka.NewError(kafka.ErrUnknown, "metadata error", false)
 	)
@@ -80,8 +80,8 @@ func CaseClientMinPartitionCountTopicNotFound(t *testing.T) NewClientTestCase {
 	name := "Should return error if topic is missing in metadata"
 
 	var (
-		admin  = mocks.NewKafkaAdminMock()
-		af     = mocks.NewKafkaAdminFactoryMock()
+		admin  = mock.NewKafkaAdminMock()
+		af     = mock.NewKafkaAdminFactoryMock()
 		topics = common.DefaultOptions()
 	)
 
@@ -118,8 +118,8 @@ func CaseClientMinPartitionCountZeroPartitions(t *testing.T) NewClientTestCase {
 	name := "Should return error if topic has 0 partitions"
 
 	var (
-		admin  = mocks.NewKafkaAdminMock()
-		af     = mocks.NewKafkaAdminFactoryMock()
+		admin  = mock.NewKafkaAdminMock()
+		af     = mock.NewKafkaAdminFactoryMock()
 		topics = common.DefaultOptions()
 	)
 
@@ -156,8 +156,8 @@ func CaseClientMinPartitionCountKafkaError(t *testing.T) NewClientTestCase {
 	name := "Should return error if topic metadata has a Kafka error"
 
 	var (
-		admin    = mocks.NewKafkaAdminMock()
-		af       = mocks.NewKafkaAdminFactoryMock()
+		admin    = mock.NewKafkaAdminMock()
+		af       = mock.NewKafkaAdminFactoryMock()
 		topics   = common.DefaultOptions()
 		topicErr = kafka.NewError(kafka.ErrTopicException, "topic exception", false)
 	)

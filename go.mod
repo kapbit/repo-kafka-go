@@ -6,7 +6,7 @@ require (
 	github.com/cenkalti/backoff v2.2.1+incompatible
 	github.com/confluentinc/confluent-kafka-go/v2 v2.13.0
 	github.com/kapbit/kapbit-go v0.0.0-20260410022807-254265437150
-	github.com/kapbit/repo-go v0.0.0-20260410025624-8eab9e77965c
+	github.com/kapbit/repo-go v0.0.0-20260410185725-76e2280b7bc2
 	github.com/mus-format/mus-go v0.9.1
 	github.com/ymz-ncnk/assert v0.0.0-20260108210721-155bc9aa4282
 	github.com/ymz-ncnk/mok v0.2.2

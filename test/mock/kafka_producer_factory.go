@@ -1,4 +1,4 @@
-package mocks
+package mock
 
 import (
 	bhdlr "github.com/kapbit/repo-kafka-go/partition/batch_handler"

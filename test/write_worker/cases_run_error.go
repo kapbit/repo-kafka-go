@@ -11,7 +11,7 @@ import (
 	wwrk "github.com/kapbit/repo-kafka-go/partition/write_worker"
 	wrtr "github.com/kapbit/repo-kafka-go/partition/writer"
 	"github.com/kapbit/repo-kafka-go/test"
-	"github.com/kapbit/repo-kafka-go/test/mocks"
+	"github.com/kapbit/repo-kafka-go/test/mock"
 	asserterror "github.com/ymz-ncnk/assert/error"
 	"github.com/ymz-ncnk/mok"
 )
@@ -22,9 +22,9 @@ func CaseRunBatchError(t *testing.T) RunTestCase {
 	var (
 		ctx, cancel = context.WithCancel(t.Context())
 		batchErr    = fmt.Errorf("batch error")
-		bw1         = mocks.NewBatchWriterMock()
-		bw2         = mocks.NewBatchWriterMock()
-		factory     = mocks.NewBatchHandlerFactoryMock()
+		bw1         = mock.NewBatchWriterMock()
+		bw2         = mock.NewBatchWriterMock()
+		factory     = mock.NewBatchHandlerFactoryMock()
 	)
 
 	// 1. Initial creation
@@ -121,7 +121,7 @@ func CaseRunConfigError(t *testing.T) RunTestCase {
 	name := "Should stop if config error occurs during handler creation"
 
 	var (
-		factory   = mocks.NewBatchHandlerFactoryMock()
+		factory   = mock.NewBatchHandlerFactoryMock()
 		configErr = kafka.NewError(kafka.ErrInvalidConfig, "invalid config", false)
 	)
 
@@ -156,7 +156,7 @@ func CaseRunConfigErrorStrings(t *testing.T) RunTestCase {
 	name := "Should stop if config error string matches"
 
 	var (
-		factory = mocks.NewBatchHandlerFactoryMock()
+		factory = mock.NewBatchHandlerFactoryMock()
 		// Test one of the string contains cases
 		configErr = fmt.Errorf("No such configuration property: \"foo\"")
 	)
@@ -192,7 +192,7 @@ func CaseRunFencedError(t *testing.T) RunTestCase {
 	name := "Should stop if fenced error occurs during handler creation"
 
 	var (
-		factory   = mocks.NewBatchHandlerFactoryMock()
+		factory   = mock.NewBatchHandlerFactoryMock()
 		fencedErr = kafka.NewError(kafka.ErrFenced, "fenced", false)
 	)
 
@@ -227,8 +227,8 @@ func CaseRunHandlerCloseError(t *testing.T) RunTestCase {
 	name := "Should stop worker even if batch handler close fails"
 
 	var (
-		handler  = mocks.NewBatchWriterMock()
-		factory  = mocks.NewBatchHandlerFactoryMock()
+		handler  = mock.NewBatchWriterMock()
+		factory  = mock.NewBatchHandlerFactoryMock()
 		closeErr = fmt.Errorf("close error")
 	)
 
@@ -280,7 +280,7 @@ func CaseRunMakeWriterError(t *testing.T) RunTestCase {
 
 	var (
 		makeErr = fmt.Errorf("fatal config error: Invalid value") // configError returns true for this
-		factory = mocks.NewBatchHandlerFactoryMock()
+		factory = mock.NewBatchHandlerFactoryMock()
 	)
 
 	factory.RegisterCreate(

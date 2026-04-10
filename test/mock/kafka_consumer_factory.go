@@ -1,4 +1,4 @@
-package mocks
+package mock
 
 import (
 	"github.com/kapbit/repo-kafka-go/partition/reader"

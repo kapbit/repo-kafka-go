@@ -9,7 +9,7 @@ import (
 	"github.com/kapbit/repo-kafka-go/partition/common"
 	wrtr "github.com/kapbit/repo-kafka-go/partition/writer"
 	"github.com/kapbit/repo-kafka-go/test"
-	"github.com/kapbit/repo-kafka-go/test/mocks"
+	"github.com/kapbit/repo-kafka-go/test/mock"
 	asserterror "github.com/ymz-ncnk/assert/error"
 	"github.com/ymz-ncnk/mok"
 )
@@ -19,9 +19,9 @@ func CaseWriteCheckpointSuccess(t *testing.T) WriteCheckpointTestCase {
 
 	var (
 		expectedChpt = int64(300)
-		wf           = mocks.NewWorkerFactoryMock()
-		w0           = mocks.NewWorkerMock()
-		w1           = mocks.NewWorkerMock()
+		wf           = mock.NewWorkerFactoryMock()
+		w0           = mock.NewWorkerMock()
+		w1           = mock.NewWorkerMock()
 	)
 
 	wf.RegisterCreate(

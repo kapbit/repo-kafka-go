@@ -10,7 +10,7 @@ import (
 	"github.com/kapbit/repo-kafka-go/partition/common"
 	wrtr "github.com/kapbit/repo-kafka-go/partition/writer"
 	"github.com/kapbit/repo-kafka-go/test"
-	"github.com/kapbit/repo-kafka-go/test/mocks"
+	"github.com/kapbit/repo-kafka-go/test/mock"
 	asserterror "github.com/ymz-ncnk/assert/error"
 	"github.com/ymz-ncnk/mok"
 )
@@ -21,9 +21,9 @@ func CaseWriteEventSuccess(t *testing.T) WriteEventTestCase {
 	var (
 		expectedOffset = int64(100)
 		expectedRecord = evs.EventRecord{Key: "wfl-1"}
-		workerFactory  = mocks.NewWorkerFactoryMock()
-		worker0        = mocks.NewWorkerMock()
-		worker1        = mocks.NewWorkerMock()
+		workerFactory  = mock.NewWorkerFactoryMock()
+		worker0        = mock.NewWorkerMock()
+		worker1        = mock.NewWorkerMock()
 	)
 
 	workerFactory.RegisterCreate(
@@ -95,8 +95,8 @@ func CaseWriteEventBackpressure(t *testing.T) WriteEventTestCase {
 
 	var (
 		expectedOffset = int64(300)
-		wf             = mocks.NewWorkerFactoryMock()
-		w0             = mocks.NewWorkerMock()
+		wf             = mock.NewWorkerFactoryMock()
+		w0             = mock.NewWorkerMock()
 	)
 
 	wf.RegisterCreate(
@@ -171,8 +171,8 @@ func CaseWriteEventEnqueueSuccess(t *testing.T) WriteEventTestCase {
 
 	var (
 		expectedOffset = int64(400)
-		wf             = mocks.NewWorkerFactoryMock()
-		w0             = mocks.NewWorkerMock()
+		wf             = mock.NewWorkerFactoryMock()
+		w0             = mock.NewWorkerMock()
 	)
 
 	wf.RegisterCreate(

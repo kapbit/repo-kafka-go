@@ -10,7 +10,7 @@ import (
 	"github.com/kapbit/repo-kafka-go/partition/common"
 	wrtr "github.com/kapbit/repo-kafka-go/partition/writer"
 	"github.com/kapbit/repo-kafka-go/test"
-	"github.com/kapbit/repo-kafka-go/test/mocks"
+	"github.com/kapbit/repo-kafka-go/test/mock"
 	asserterror "github.com/ymz-ncnk/assert/error"
 	assertfatal "github.com/ymz-ncnk/assert/fatal"
 	"github.com/ymz-ncnk/mok"
@@ -20,10 +20,10 @@ func CaseClientNewWriter(t *testing.T) NewWriterTestCase {
 	name := "Should successfully create a new writer"
 
 	var (
-		admin  = mocks.NewKafkaAdminMock()
-		af     = mocks.NewKafkaAdminFactoryMock()
-		worker = mocks.NewWorkerMock()
-		wf     = mocks.NewWorkerFactoryMock()
+		admin  = mock.NewKafkaAdminMock()
+		af     = mock.NewKafkaAdminFactoryMock()
+		worker = mock.NewWorkerMock()
+		wf     = mock.NewWorkerFactoryMock()
 		topics = common.DefaultOptions()
 	)
 

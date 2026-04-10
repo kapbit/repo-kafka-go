@@ -5,7 +5,7 @@ import (
 
 	"github.com/kapbit/repo-kafka-go/partition/common"
 	wrtr "github.com/kapbit/repo-kafka-go/partition/writer"
-	"github.com/kapbit/repo-kafka-go/test/mocks"
+	"github.com/kapbit/repo-kafka-go/test/mock"
 	"github.com/ymz-ncnk/mok"
 )
 
@@ -13,7 +13,7 @@ func CaseNewCreateWorkerError() NewTestCase {
 	name := "Should return error if worker creation fails"
 
 	var (
-		factory   = mocks.NewWorkerFactoryMock()
+		factory   = mock.NewWorkerFactoryMock()
 		createErr = fmt.Errorf("create error")
 	)
 

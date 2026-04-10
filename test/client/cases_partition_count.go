@@ -7,14 +7,14 @@ import (
 	"github.com/kapbit/repo-kafka-go/partition"
 	"github.com/kapbit/repo-kafka-go/partition/common"
 	"github.com/kapbit/repo-kafka-go/test"
-	"github.com/kapbit/repo-kafka-go/test/mocks"
+	"github.com/kapbit/repo-kafka-go/test/mock"
 )
 
 func CasePartitionCountSuccess(t *testing.T) PartitionCountTestCase {
 	var (
 		name    = "Should return correct partition count"
-		admin   = mocks.NewKafkaAdminMock()
-		factory = mocks.NewKafkaAdminFactoryMock()
+		admin   = mock.NewKafkaAdminMock()
+		factory = mock.NewKafkaAdminFactoryMock()
 	)
 
 	// Mock factory to return our admin mock
@@ -69,8 +69,8 @@ func CasePartitionCountSuccess(t *testing.T) PartitionCountTestCase {
 func CasePartitionCountMinimum(t *testing.T) PartitionCountTestCase {
 	var (
 		name    = "Should return minimum partition count across topics"
-		admin   = mocks.NewKafkaAdminMock()
-		factory = mocks.NewKafkaAdminFactoryMock()
+		admin   = mock.NewKafkaAdminMock()
+		factory = mock.NewKafkaAdminFactoryMock()
 	)
 
 	// Mock factory to return our admin mock
@@ -126,8 +126,8 @@ func CasePartitionCountMinimum(t *testing.T) PartitionCountTestCase {
 func CasePartitionCountRetrySuccess(t *testing.T) PartitionCountTestCase {
 	var (
 		name     = "Should retry and succeed on third attempt"
-		admin    = mocks.NewKafkaAdminMock()
-		factory  = mocks.NewKafkaAdminFactoryMock()
+		admin    = mock.NewKafkaAdminMock()
+		factory  = mock.NewKafkaAdminFactoryMock()
 		retryErr = kafka.NewError(kafka.ErrTimedOut, "timeout", false)
 	)
 

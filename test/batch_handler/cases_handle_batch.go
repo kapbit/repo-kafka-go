@@ -11,7 +11,7 @@ import (
 	"github.com/kapbit/repo-kafka-go/partition/common"
 	wrtr "github.com/kapbit/repo-kafka-go/partition/writer"
 	"github.com/kapbit/repo-kafka-go/test"
-	"github.com/kapbit/repo-kafka-go/test/mocks"
+	"github.com/kapbit/repo-kafka-go/test/mock"
 	asserterror "github.com/ymz-ncnk/assert/error"
 	"github.com/ymz-ncnk/mok"
 )
@@ -33,7 +33,7 @@ func HandleBatchSuccess(t *testing.T) HandleBatchTestCase {
 
 		commonOptions = common.DefaultOptions()
 
-		producer = mocks.NewKafkaProducerMock().RegisterInitTransactions(
+		producer = mock.NewKafkaProducerMock().RegisterInitTransactions(
 			func(ctx context.Context) error { return nil },
 		).RegisterBeginTransaction(
 			func() error { return nil },
@@ -91,7 +91,7 @@ func HandleBatchSuccess(t *testing.T) HandleBatchTestCase {
 			func() {},
 		)
 
-		factory = mocks.NewKafkaProducerFactoryMock().RegisterCreate(
+		factory = mock.NewKafkaProducerFactoryMock().RegisterCreate(
 			func(txnlID string) (bhdlr.KafkaProducer, error) {
 				return producer, nil
 			},
@@ -143,7 +143,7 @@ func HandleBatchBeginTxnError(t *testing.T) HandleBatchTestCase {
 		name        = "Should return error if begin txn fails"
 		beginTxnErr = fmt.Errorf("begin txn error")
 
-		producer = mocks.NewKafkaProducerMock().RegisterInitTransactions(
+		producer = mock.NewKafkaProducerMock().RegisterInitTransactions(
 			func(ctx context.Context) error { return nil },
 		).RegisterBeginTransaction(
 			func() error { return beginTxnErr },
@@ -153,7 +153,7 @@ func HandleBatchBeginTxnError(t *testing.T) HandleBatchTestCase {
 			func() {},
 		)
 
-		factory = mocks.NewKafkaProducerFactoryMock().RegisterCreate(
+		factory = mock.NewKafkaProducerFactoryMock().RegisterCreate(
 			func(txnlID string) (bhdlr.KafkaProducer, error) {
 				return producer, nil
 			},
@@ -198,7 +198,7 @@ func HandleBatchCommitTxnError(t *testing.T) HandleBatchTestCase {
 		name      = "Should return error if commit txn fails"
 		commitErr = fmt.Errorf("commit txn error")
 
-		producer = mocks.NewKafkaProducerMock().RegisterInitTransactions(
+		producer = mock.NewKafkaProducerMock().RegisterInitTransactions(
 			func(ctx context.Context) error { return nil },
 		).RegisterBeginTransaction(
 			func() error { return nil },
@@ -226,7 +226,7 @@ func HandleBatchCommitTxnError(t *testing.T) HandleBatchTestCase {
 		).RegisterClose(
 			func() {},
 		)
-		factory = mocks.NewKafkaProducerFactoryMock().RegisterCreate(
+		factory = mock.NewKafkaProducerFactoryMock().RegisterCreate(
 			func(txnlID string) (bhdlr.KafkaProducer, error) {
 				return producer, nil
 			},
@@ -269,7 +269,7 @@ func HandleBatchCommitTxnError(t *testing.T) HandleBatchTestCase {
 func HandleBatchCtxCanceled(t *testing.T) HandleBatchTestCase {
 	var (
 		name     = "Should return error if context is canceled"
-		producer = mocks.NewKafkaProducerMock().RegisterInitTransactions(
+		producer = mock.NewKafkaProducerMock().RegisterInitTransactions(
 			func(ctx context.Context) error { return nil },
 		).RegisterBeginTransaction(
 			func() error { return nil },
@@ -291,7 +291,7 @@ func HandleBatchCtxCanceled(t *testing.T) HandleBatchTestCase {
 			func() {},
 		)
 
-		factory = mocks.NewKafkaProducerFactoryMock().RegisterCreate(
+		factory = mock.NewKafkaProducerFactoryMock().RegisterCreate(
 			func(txnlID string) (bhdlr.KafkaProducer, error) {
 				return producer, nil
 			},
@@ -338,7 +338,7 @@ func HandleBatchFatalError(t *testing.T) HandleBatchTestCase {
 		kFatalErr = kafka.NewError(kafka.ErrInvalidProducerEpoch, "fatal error", true)
 		mappedErr = common.MapKafkaError(kFatalErr)
 
-		producer = mocks.NewKafkaProducerMock().RegisterInitTransactions(
+		producer = mock.NewKafkaProducerMock().RegisterInitTransactions(
 			func(ctx context.Context) error { return nil },
 		).RegisterBeginTransaction(
 			func() error { return nil },
@@ -364,7 +364,7 @@ func HandleBatchFatalError(t *testing.T) HandleBatchTestCase {
 			func() {},
 		)
 
-		factory = mocks.NewKafkaProducerFactoryMock().RegisterCreate(
+		factory = mock.NewKafkaProducerFactoryMock().RegisterCreate(
 			func(txnlID string) (bhdlr.KafkaProducer, error) {
 				return producer, nil
 			},
@@ -417,7 +417,7 @@ func HandleBatchFencing(t *testing.T) HandleBatchTestCase {
 		name     = "Should return fencing error if producer is fenced"
 		fenceErr = kafka.NewError(kafka.ErrProducerFenced, "producer fenced", true)
 
-		producer = mocks.NewKafkaProducerMock().RegisterInitTransactions(
+		producer = mock.NewKafkaProducerMock().RegisterInitTransactions(
 			func(ctx context.Context) error { return nil },
 		).RegisterBeginTransaction(
 			func() error { return nil },
@@ -448,7 +448,7 @@ func HandleBatchFencing(t *testing.T) HandleBatchTestCase {
 			Ctx:    t.Context(),
 			NodeID: "node-0",
 			Common: common.DefaultOptions(),
-			Factory: mocks.NewKafkaProducerFactoryMock().RegisterCreate(
+			Factory: mock.NewKafkaProducerFactoryMock().RegisterCreate(
 				func(txnID string) (bhdlr.KafkaProducer, error) {
 					return producer, nil
 				},
@@ -482,7 +482,7 @@ func HandleBatchNonFatalError(t *testing.T) HandleBatchTestCase {
 		kNonFatalErr       = kafka.NewError(kafka.ErrAllBrokersDown, "non-fatal error", false)
 		eventOffset  int64 = 100
 
-		producer = mocks.NewKafkaProducerMock().RegisterInitTransactions(
+		producer = mock.NewKafkaProducerMock().RegisterInitTransactions(
 			func(ctx context.Context) error { return nil },
 		).RegisterBeginTransaction(
 			func() error { return nil },
@@ -512,7 +512,7 @@ func HandleBatchNonFatalError(t *testing.T) HandleBatchTestCase {
 			func() {},
 		)
 
-		factory = mocks.NewKafkaProducerFactoryMock().RegisterCreate(
+		factory = mock.NewKafkaProducerFactoryMock().RegisterCreate(
 			func(txnlID string) (bhdlr.KafkaProducer, error) {
 				return producer, nil
 			},
@@ -557,7 +557,7 @@ func HandleBatchProduceError(t *testing.T) HandleBatchTestCase {
 		name       = "Should return error if produce fails"
 		produceErr = fmt.Errorf("produce error")
 
-		producer = mocks.NewKafkaProducerMock().RegisterInitTransactions(
+		producer = mock.NewKafkaProducerMock().RegisterInitTransactions(
 			func(ctx context.Context) error { return nil },
 		).RegisterBeginTransaction(
 			func() error { return nil },
@@ -573,7 +573,7 @@ func HandleBatchProduceError(t *testing.T) HandleBatchTestCase {
 			func() {},
 		)
 
-		factory = mocks.NewKafkaProducerFactoryMock().RegisterCreate(
+		factory = mock.NewKafkaProducerFactoryMock().RegisterCreate(
 			func(txnlID string) (bhdlr.KafkaProducer, error) {
 				return producer, nil
 			},
@@ -619,7 +619,7 @@ func HandleBatchResultError(t *testing.T) HandleBatchTestCase {
 		name   = "Should return error if a message in batch fails"
 		resErr = fmt.Errorf("result error")
 
-		producer = mocks.NewKafkaProducerMock().RegisterInitTransactions(
+		producer = mock.NewKafkaProducerMock().RegisterInitTransactions(
 			func(ctx context.Context) error { return nil },
 		).RegisterBeginTransaction(
 			func() error { return nil },
@@ -654,7 +654,7 @@ func HandleBatchResultError(t *testing.T) HandleBatchTestCase {
 		func() {},
 	)
 
-	factory := mocks.NewKafkaProducerFactoryMock().RegisterCreate(
+	factory := mock.NewKafkaProducerFactoryMock().RegisterCreate(
 		func(txnlID string) (bhdlr.KafkaProducer, error) {
 			return producer, nil
 		},
@@ -704,7 +704,7 @@ func HandleBatchResultError(t *testing.T) HandleBatchTestCase {
 func HandleBatchStaleEvent(t *testing.T) HandleBatchTestCase {
 	var (
 		name     = "Should ignore stale events in result collection"
-		producer = mocks.NewKafkaProducerMock().RegisterInitTransactions(
+		producer = mock.NewKafkaProducerMock().RegisterInitTransactions(
 			func(ctx context.Context) error { return nil },
 		).RegisterBeginTransaction(
 			func() error { return nil },
@@ -735,7 +735,7 @@ func HandleBatchStaleEvent(t *testing.T) HandleBatchTestCase {
 			func() {},
 		)
 
-		factory = mocks.NewKafkaProducerFactoryMock().RegisterCreate(
+		factory = mock.NewKafkaProducerFactoryMock().RegisterCreate(
 			func(txnlID string) (bhdlr.KafkaProducer, error) {
 				return producer, nil
 			},
@@ -779,7 +779,7 @@ func HandleBatchStaleEvent(t *testing.T) HandleBatchTestCase {
 func HandleBatchUnknownEvent(t *testing.T) HandleBatchTestCase {
 	var (
 		name     = "Should ignore unknown event types in result collection"
-		producer = mocks.NewKafkaProducerMock().RegisterInitTransactions(
+		producer = mock.NewKafkaProducerMock().RegisterInitTransactions(
 			func(ctx context.Context) error { return nil },
 		).RegisterBeginTransaction(
 			func() error { return nil },
@@ -807,7 +807,7 @@ func HandleBatchUnknownEvent(t *testing.T) HandleBatchTestCase {
 			func() {},
 		)
 
-		factory = mocks.NewKafkaProducerFactoryMock().RegisterCreate(
+		factory = mock.NewKafkaProducerFactoryMock().RegisterCreate(
 			func(txnlID string) (bhdlr.KafkaProducer, error) {
 				return producer, nil
 			},

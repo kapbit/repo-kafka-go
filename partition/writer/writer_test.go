@@ -10,7 +10,7 @@ import (
 	"github.com/kapbit/repo-kafka-go/partition/common"
 	wrtr "github.com/kapbit/repo-kafka-go/partition/writer"
 	"github.com/kapbit/repo-kafka-go/test"
-	"github.com/kapbit/repo-kafka-go/test/mocks"
+	"github.com/kapbit/repo-kafka-go/test/mock"
 	"github.com/kapbit/repo-kafka-go/test/writer"
 	asserterror "github.com/ymz-ncnk/assert/error"
 	"github.com/ymz-ncnk/mok"
@@ -53,8 +53,8 @@ func TestWriter_WriteEvent(t *testing.T) {
 
 func TestWriter_ReportThrottling(t *testing.T) {
 	var (
-		wf        = mocks.NewWorkerFactoryMock()
-		w0        = mocks.NewWorkerMock()
+		wf        = mock.NewWorkerFactoryMock()
+		w0        = mock.NewWorkerMock()
 		workerErr = fmt.Errorf("worker error")
 	)
 

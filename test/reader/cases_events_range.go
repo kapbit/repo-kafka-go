@@ -7,13 +7,12 @@ import (
 	"time"
 
 	"github.com/confluentinc/confluent-kafka-go/v2/kafka"
+	"github.com/kapbit/kapbit-go/codes"
 	evs "github.com/kapbit/kapbit-go/event/store"
 	"github.com/kapbit/repo-kafka-go/partition/common"
 	rdr "github.com/kapbit/repo-kafka-go/partition/reader"
 	"github.com/kapbit/repo-kafka-go/test"
-
-	"github.com/kapbit/kapbit-go/codes"
-	"github.com/kapbit/repo-kafka-go/test/mocks"
+	"github.com/kapbit/repo-kafka-go/test/mock"
 	asserterror "github.com/ymz-ncnk/assert/error"
 	"github.com/ymz-ncnk/mok"
 )
@@ -21,8 +20,8 @@ import (
 func CaseEventsRangeSuccess(t *testing.T) EventsRangeTestCase {
 	var (
 		name              = "Should successfully read events range"
-		consumer          = mocks.NewKafkaConsumerMock()
-		factory           = mocks.NewKafkaConsumerFactoryMock()
+		consumer          = mock.NewKafkaConsumerMock()
+		factory           = mock.NewKafkaConsumerFactoryMock()
 		from        int64 = 100
 		to          int64 = 103
 		eventsTopic       = common.DefaultOptions().EventsTopic
@@ -132,8 +131,8 @@ func CaseEventsRangeSuccess(t *testing.T) EventsRangeTestCase {
 func CaseEventsRangeAssignError(t *testing.T) EventsRangeTestCase {
 	var (
 		name              = "Should return error when consumer assign fails"
-		consumer          = mocks.NewKafkaConsumerMock()
-		factory           = mocks.NewKafkaConsumerFactoryMock()
+		consumer          = mock.NewKafkaConsumerMock()
+		factory           = mock.NewKafkaConsumerFactoryMock()
 		from        int64 = 100
 		to          int64 = 103
 		eventsTopic       = common.DefaultOptions().EventsTopic
@@ -190,8 +189,8 @@ func CaseEventsRangeAssignError(t *testing.T) EventsRangeTestCase {
 func CaseEventsRangeContextCanceled(t *testing.T) EventsRangeTestCase {
 	var (
 		name              = "Should return error when context deadline exceeded"
-		consumer          = mocks.NewKafkaConsumerMock()
-		factory           = mocks.NewKafkaConsumerFactoryMock()
+		consumer          = mock.NewKafkaConsumerMock()
+		factory           = mock.NewKafkaConsumerFactoryMock()
 		from        int64 = 100
 		to          int64 = 103
 		eventsTopic       = common.DefaultOptions().EventsTopic
@@ -258,8 +257,8 @@ func CaseEventsRangeContextCanceled(t *testing.T) EventsRangeTestCase {
 func CaseEventsRangeHandlerError(t *testing.T) EventsRangeTestCase {
 	var (
 		name              = "Should return error when message handler returns error"
-		consumer          = mocks.NewKafkaConsumerMock()
-		factory           = mocks.NewKafkaConsumerFactoryMock()
+		consumer          = mock.NewKafkaConsumerMock()
+		factory           = mock.NewKafkaConsumerFactoryMock()
 		from        int64 = 100
 		to          int64 = 103
 		eventsTopic       = common.DefaultOptions().EventsTopic
@@ -333,8 +332,8 @@ func CaseEventsRangeHandlerError(t *testing.T) EventsRangeTestCase {
 func CaseEventsRangeHandlerStop(t *testing.T) EventsRangeTestCase {
 	var (
 		name              = "Should stop processing when handler returns stop=true"
-		consumer          = mocks.NewKafkaConsumerMock()
-		factory           = mocks.NewKafkaConsumerFactoryMock()
+		consumer          = mock.NewKafkaConsumerMock()
+		factory           = mock.NewKafkaConsumerFactoryMock()
 		from        int64 = 100
 		to          int64 = 103
 		eventsTopic       = common.DefaultOptions().EventsTopic
@@ -416,8 +415,8 @@ func CaseEventsRangeHandlerStop(t *testing.T) EventsRangeTestCase {
 func CaseEventsRangeIgnorableKafkaError(t *testing.T) EventsRangeTestCase {
 	var (
 		name              = "Should continue polling after ignorable kafka errors"
-		consumer          = mocks.NewKafkaConsumerMock()
-		factory           = mocks.NewKafkaConsumerFactoryMock()
+		consumer          = mock.NewKafkaConsumerMock()
+		factory           = mock.NewKafkaConsumerFactoryMock()
 		from        int64 = 100
 		to          int64 = 102
 		eventsTopic       = common.DefaultOptions().EventsTopic
@@ -521,8 +520,8 @@ func CaseEventsRangeIgnorableKafkaError(t *testing.T) EventsRangeTestCase {
 func CaseEventsRangeTransportError(t *testing.T) EventsRangeTestCase {
 	var (
 		name           = "Should return mapped error if transport error occurs"
-		consumer       = mocks.NewKafkaConsumerMock()
-		factory        = mocks.NewKafkaConsumerFactoryMock()
+		consumer       = mock.NewKafkaConsumerMock()
+		factory        = mock.NewKafkaConsumerFactoryMock()
 		from     int64 = 100
 		to       int64 = 101
 
@@ -579,8 +578,8 @@ func CaseEventsRangeTransportError(t *testing.T) EventsRangeTestCase {
 func CaseEventsRangeEmptyRange(t *testing.T) EventsRangeTestCase {
 	var (
 		name     = "Should return nil if to <= from in EventsRange"
-		consumer = mocks.NewKafkaConsumerMock()
-		factory  = mocks.NewKafkaConsumerFactoryMock()
+		consumer = mock.NewKafkaConsumerMock()
+		factory  = mock.NewKafkaConsumerFactoryMock()
 	)
 
 	factory.RegisterCreate(
@@ -610,8 +609,8 @@ func CaseEventsRangeEmptyRange(t *testing.T) EventsRangeTestCase {
 func CaseUnassignError(t *testing.T) EventsRangeTestCase {
 	var (
 		name     = "Should log but NOT return error if Unassign fails"
-		consumer = mocks.NewKafkaConsumerMock()
-		factory  = mocks.NewKafkaConsumerFactoryMock()
+		consumer = mock.NewKafkaConsumerMock()
+		factory  = mock.NewKafkaConsumerFactoryMock()
 	)
 
 	factory.RegisterCreate(
@@ -660,8 +659,8 @@ func CaseUnassignError(t *testing.T) EventsRangeTestCase {
 func CaseEventsRangeToMinusOne(t *testing.T) EventsRangeTestCase {
 	var (
 		name     = "Should return nil if to == -1 in EventsRange"
-		consumer = mocks.NewKafkaConsumerMock()
-		factory  = mocks.NewKafkaConsumerFactoryMock()
+		consumer = mock.NewKafkaConsumerMock()
+		factory  = mock.NewKafkaConsumerFactoryMock()
 	)
 
 	factory.RegisterCreate(

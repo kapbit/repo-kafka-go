@@ -11,7 +11,7 @@ import (
 	"github.com/kapbit/repo-kafka-go/partition/common"
 	wrtr "github.com/kapbit/repo-kafka-go/partition/writer"
 	"github.com/kapbit/repo-kafka-go/test"
-	"github.com/kapbit/repo-kafka-go/test/mocks"
+	"github.com/kapbit/repo-kafka-go/test/mock"
 	"github.com/ymz-ncnk/mok"
 )
 
@@ -20,7 +20,7 @@ func CaseCloseSuccess(t *testing.T) CloseTestCase {
 		name    = "Should successfully close batch writer"
 		timeout = 500 * time.Millisecond
 
-		producer = mocks.NewKafkaProducerMock().RegisterInitTransactions(
+		producer = mock.NewKafkaProducerMock().RegisterInitTransactions(
 			func(ctx context.Context) error { return nil },
 		).RegisterFlush(
 			func(timeoutMs int) int {
@@ -34,7 +34,7 @@ func CaseCloseSuccess(t *testing.T) CloseTestCase {
 			func() {},
 		)
 
-		factory = mocks.NewKafkaProducerFactoryMock().RegisterCreate(
+		factory = mock.NewKafkaProducerFactoryMock().RegisterCreate(
 			func(txnlID string) (bhdlr.KafkaProducer, error) {
 				return producer, nil
 			},
@@ -69,7 +69,7 @@ func CaseCloseSuccess(t *testing.T) CloseTestCase {
 func CaseCloseWithActiveTxn(t *testing.T) CloseTestCase {
 	var (
 		name     = "Should abort active transaction on close"
-		producer = mocks.NewKafkaProducerMock().RegisterInitTransactions(
+		producer = mock.NewKafkaProducerMock().RegisterInitTransactions(
 			func(ctx context.Context) error { return nil },
 		).RegisterBeginTransaction(
 			func() error { return nil },
@@ -90,7 +90,7 @@ func CaseCloseWithActiveTxn(t *testing.T) CloseTestCase {
 			func() {},
 		)
 
-		factory = mocks.NewKafkaProducerFactoryMock().RegisterCreate(
+		factory = mock.NewKafkaProducerFactoryMock().RegisterCreate(
 			func(txnlID string) (bhdlr.KafkaProducer, error) {
 				return producer, nil
 			},
@@ -142,7 +142,7 @@ func CaseCloseWithFlushError(t *testing.T) CloseTestCase {
 		unflushedCount = 5
 		wantError      = fmt.Errorf("closed with %d messages still in queue", unflushedCount)
 
-		producer = mocks.NewKafkaProducerMock().RegisterInitTransactions(
+		producer = mock.NewKafkaProducerMock().RegisterInitTransactions(
 			func(ctx context.Context) error { return nil },
 		).RegisterFlush(
 			func(timeoutMs int) int {
@@ -152,7 +152,7 @@ func CaseCloseWithFlushError(t *testing.T) CloseTestCase {
 			func() {},
 		)
 
-		factory = mocks.NewKafkaProducerFactoryMock().RegisterCreate(
+		factory = mock.NewKafkaProducerFactoryMock().RegisterCreate(
 			func(txnlID string) (bhdlr.KafkaProducer, error) {
 				return producer, nil
 			},

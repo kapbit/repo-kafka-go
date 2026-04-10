@@ -4,14 +4,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kapbit/repo-kafka-go/test"
-
 	"github.com/confluentinc/confluent-kafka-go/v2/kafka"
 	"github.com/kapbit/kapbit-go/codes"
 	"github.com/kapbit/repo-kafka-go/partition/common"
 	rdr "github.com/kapbit/repo-kafka-go/partition/reader"
-
-	"github.com/kapbit/repo-kafka-go/test/mocks"
+	"github.com/kapbit/repo-kafka-go/test"
+	"github.com/kapbit/repo-kafka-go/test/mock"
 	asserterror "github.com/ymz-ncnk/assert/error"
 	"github.com/ymz-ncnk/mok"
 )
@@ -19,8 +17,8 @@ import (
 func CaseCheckpointsRangeSuccess(t *testing.T) CheckpointRangeTestCase {
 	var (
 		name             = "Should successfully read checkpoints range"
-		consumer         = mocks.NewKafkaConsumerMock()
-		factory          = mocks.NewKafkaConsumerFactoryMock()
+		consumer         = mock.NewKafkaConsumerMock()
+		factory          = mock.NewKafkaConsumerFactoryMock()
 		from       int64 = 100
 		to         int64 = 103
 		chptsTopic       = common.DefaultOptions().CheckpointsTopic
@@ -130,8 +128,8 @@ func CaseCheckpointsRangeSuccess(t *testing.T) CheckpointRangeTestCase {
 func CaseCheckpointsRangeDecodeError(t *testing.T) CheckpointRangeTestCase {
 	var (
 		name             = "Should return DecodeError if checkpoint unmarshaling fails"
-		consumer         = mocks.NewKafkaConsumerMock()
-		factory          = mocks.NewKafkaConsumerFactoryMock()
+		consumer         = mock.NewKafkaConsumerMock()
+		factory          = mock.NewKafkaConsumerFactoryMock()
 		from       int64 = 100
 		to         int64 = 101
 		chptsTopic       = common.DefaultOptions().CheckpointsTopic
@@ -198,8 +196,8 @@ func CaseCheckpointsRangeDecodeError(t *testing.T) CheckpointRangeTestCase {
 func CaseCheckpointsRangeEmptyRange(t *testing.T) CheckpointRangeTestCase {
 	var (
 		name     = "Should return nil if to <= from in CheckpointsRange"
-		consumer = mocks.NewKafkaConsumerMock()
-		factory  = mocks.NewKafkaConsumerFactoryMock()
+		consumer = mock.NewKafkaConsumerMock()
+		factory  = mock.NewKafkaConsumerFactoryMock()
 	)
 
 	factory.RegisterCreate(

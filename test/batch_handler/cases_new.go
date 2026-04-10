@@ -8,7 +8,7 @@ import (
 	bhdlr "github.com/kapbit/repo-kafka-go/partition/batch_handler"
 	"github.com/kapbit/repo-kafka-go/partition/common"
 	"github.com/kapbit/repo-kafka-go/test"
-	"github.com/kapbit/repo-kafka-go/test/mocks"
+	"github.com/kapbit/repo-kafka-go/test/mock"
 	"github.com/ymz-ncnk/mok"
 )
 
@@ -18,7 +18,7 @@ func CaseNewRetries(t *testing.T) NewTestCase {
 		retriableErr = kafka.NewError(kafka.ErrCoordinatorLoadInProgress, "coordinator loading", false)
 		callCount    = 0
 
-		producer = mocks.NewKafkaProducerMock().RegisterInitTransactions(
+		producer = mock.NewKafkaProducerMock().RegisterInitTransactions(
 			func(ctx context.Context) error {
 				callCount++
 				return retriableErr
@@ -44,7 +44,7 @@ func CaseNewRetries(t *testing.T) NewTestCase {
 			func() {},
 		)
 
-		factory = mocks.NewKafkaProducerFactoryMock().RegisterCreate(
+		factory = mock.NewKafkaProducerFactoryMock().RegisterCreate(
 			func(txnlID string) (bhdlr.KafkaProducer, error) {
 				return producer, nil
 			},

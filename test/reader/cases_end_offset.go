@@ -8,15 +8,15 @@ import (
 	"github.com/kapbit/repo-kafka-go/partition/common"
 	rdr "github.com/kapbit/repo-kafka-go/partition/reader"
 	"github.com/kapbit/repo-kafka-go/test"
-	"github.com/kapbit/repo-kafka-go/test/mocks"
+	"github.com/kapbit/repo-kafka-go/test/mock"
 	asserterror "github.com/ymz-ncnk/assert/error"
 )
 
 func CaseEndOffsetSuccess(t *testing.T) EndOffsetTestCase {
 	var (
 		name     = "Should successfully return end offset"
-		consumer = mocks.NewKafkaConsumerMock()
-		factory  = mocks.NewKafkaConsumerFactoryMock()
+		consumer = mock.NewKafkaConsumerMock()
+		factory  = mock.NewKafkaConsumerFactoryMock()
 	)
 
 	factory.RegisterCreate(
@@ -57,8 +57,8 @@ func CaseEndOffsetSuccess(t *testing.T) EndOffsetTestCase {
 func CaseEndOffsetEmptyTopic(t *testing.T) EndOffsetTestCase {
 	var (
 		name     = "Should return 0 for empty topic"
-		consumer = mocks.NewKafkaConsumerMock()
-		factory  = mocks.NewKafkaConsumerFactoryMock()
+		consumer = mock.NewKafkaConsumerMock()
+		factory  = mock.NewKafkaConsumerFactoryMock()
 	)
 
 	factory.RegisterCreate(
@@ -99,8 +99,8 @@ func CaseEndOffsetEmptyTopic(t *testing.T) EndOffsetTestCase {
 func CaseEndOffsetQueryError(t *testing.T) EndOffsetTestCase {
 	var (
 		name        = "Should return error when QueryWatermarkOffsets fails"
-		consumer    = mocks.NewKafkaConsumerMock()
-		factory     = mocks.NewKafkaConsumerFactoryMock()
+		consumer    = mock.NewKafkaConsumerMock()
+		factory     = mock.NewKafkaConsumerFactoryMock()
 		kafkaErr    = kafka.NewError(kafka.ErrUnknown, "failed to query watermarks", false)
 		expectedErr = common.MapKafkaError(kafkaErr)
 	)
@@ -144,8 +144,8 @@ func CaseEndOffsetQueryError(t *testing.T) EndOffsetTestCase {
 func CaseEndOffsetCheckpoint(t *testing.T) EndOffsetTestCase {
 	var (
 		name     = "Should successfully return checkpoint end offset"
-		consumer = mocks.NewKafkaConsumerMock()
-		factory  = mocks.NewKafkaConsumerFactoryMock()
+		consumer = mock.NewKafkaConsumerMock()
+		factory  = mock.NewKafkaConsumerFactoryMock()
 	)
 
 	factory.RegisterCreate(

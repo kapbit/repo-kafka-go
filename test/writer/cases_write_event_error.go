@@ -12,7 +12,7 @@ import (
 	"github.com/kapbit/repo-kafka-go/partition/common"
 	wrtr "github.com/kapbit/repo-kafka-go/partition/writer"
 	"github.com/kapbit/repo-kafka-go/test"
-	"github.com/kapbit/repo-kafka-go/test/mocks"
+	"github.com/kapbit/repo-kafka-go/test/mock"
 	"github.com/ymz-ncnk/mok"
 )
 
@@ -21,8 +21,8 @@ func CaseWriteEventWorkerError(t *testing.T) WriteEventTestCase {
 
 	var (
 		workerErr = fmt.Errorf("worker failed")
-		wf        = mocks.NewWorkerFactoryMock()
-		w0        = mocks.NewWorkerMock()
+		wf        = mock.NewWorkerFactoryMock()
+		w0        = mock.NewWorkerMock()
 	)
 
 	wf.RegisterCreate(
@@ -80,8 +80,8 @@ func CaseWriteEventInvalidPartition(t *testing.T) WriteEventTestCase {
 
 	var (
 		expectedErr = fmt.Errorf("invalid partition 1: client initialized with 1 partitions")
-		wf          = mocks.NewWorkerFactoryMock()
-		w0          = mocks.NewWorkerMock()
+		wf          = mock.NewWorkerFactoryMock()
+		w0          = mock.NewWorkerMock()
 	)
 
 	wf.RegisterCreate(
@@ -123,8 +123,8 @@ func CaseWriteEventContextCanceled(t *testing.T) WriteEventTestCase {
 	name := "Should return error if context is already canceled"
 
 	var (
-		wf = mocks.NewWorkerFactoryMock()
-		w0 = mocks.NewWorkerMock()
+		wf = mock.NewWorkerFactoryMock()
+		w0 = mock.NewWorkerMock()
 	)
 
 	wf.RegisterCreate(
@@ -169,8 +169,8 @@ func CaseWriteEventWriterClosed(t *testing.T) WriteEventTestCase {
 	name := "Should return error if writer is closed"
 
 	var (
-		wf = mocks.NewWorkerFactoryMock()
-		w0 = mocks.NewWorkerMock()
+		wf = mock.NewWorkerFactoryMock()
+		w0 = mock.NewWorkerMock()
 	)
 
 	wf.RegisterCreate(
@@ -213,8 +213,8 @@ func CaseWriteEventWorkerNotReady(t *testing.T) WriteEventTestCase {
 	name := "Should return error if worker is not ready"
 
 	var (
-		wf        = mocks.NewWorkerFactoryMock()
-		w0        = mocks.NewWorkerMock()
+		wf        = mock.NewWorkerFactoryMock()
+		w0        = mock.NewWorkerMock()
 		workerErr = fmt.Errorf("worker not ready")
 	)
 
@@ -261,8 +261,8 @@ func CaseWriteEventEnqueueContextCanceled(t *testing.T) WriteEventTestCase {
 	name := "Should return error if context is canceled while enqueuing"
 
 	var (
-		wf = mocks.NewWorkerFactoryMock()
-		w0 = mocks.NewWorkerMock()
+		wf = mock.NewWorkerFactoryMock()
+		w0 = mock.NewWorkerMock()
 	)
 
 	wf.RegisterCreate(
@@ -322,8 +322,8 @@ func CaseWriteEventEnqueueWriterClosed(t *testing.T, writerChan chan *wrtr.Write
 	name := "Should return error if writer is closed while enqueuing"
 
 	var (
-		wf = mocks.NewWorkerFactoryMock()
-		w0 = mocks.NewWorkerMock()
+		wf = mock.NewWorkerFactoryMock()
+		w0 = mock.NewWorkerMock()
 	)
 
 	wf.RegisterCreate(

@@ -8,7 +8,7 @@ import (
 	"github.com/kapbit/repo-kafka-go/partition/common"
 	wrtr "github.com/kapbit/repo-kafka-go/partition/writer"
 	"github.com/kapbit/repo-kafka-go/test"
-	"github.com/kapbit/repo-kafka-go/test/mocks"
+	"github.com/kapbit/repo-kafka-go/test/mock"
 	"github.com/ymz-ncnk/mok"
 )
 
@@ -16,8 +16,8 @@ func CaseReadySuccess() ReadyTestCase {
 	name := "Should return true if worker is ready"
 
 	var (
-		wf = mocks.NewWorkerFactoryMock()
-		w0 = mocks.NewWorkerMock()
+		wf = mock.NewWorkerFactoryMock()
+		w0 = mock.NewWorkerMock()
 	)
 
 	wf.RegisterCreate(
@@ -59,8 +59,8 @@ func CaseReadySuccess() ReadyTestCase {
 func CaseReadyWorkerError() ReadyTestCase {
 	name := "Should return false if worker has error"
 	var (
-		wf        = mocks.NewWorkerFactoryMock()
-		w0        = mocks.NewWorkerMock()
+		wf        = mock.NewWorkerFactoryMock()
+		w0        = mock.NewWorkerMock()
 		workerErr = fmt.Errorf("worker error")
 	)
 
@@ -103,8 +103,8 @@ func CaseReadyWorkerError() ReadyTestCase {
 func CaseReadyInvalidPartition() ReadyTestCase {
 	name := "Should return false for invalid partition"
 	var (
-		wf = mocks.NewWorkerFactoryMock()
-		w0 = mocks.NewWorkerMock()
+		wf = mock.NewWorkerFactoryMock()
+		w0 = mock.NewWorkerMock()
 	)
 
 	wf.RegisterCreate(

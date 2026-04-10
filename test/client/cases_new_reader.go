@@ -8,7 +8,7 @@ import (
 	"github.com/kapbit/repo-kafka-go/partition/common"
 	rdr "github.com/kapbit/repo-kafka-go/partition/reader"
 	"github.com/kapbit/repo-kafka-go/test"
-	"github.com/kapbit/repo-kafka-go/test/mocks"
+	"github.com/kapbit/repo-kafka-go/test/mock"
 	asserterror "github.com/ymz-ncnk/assert/error"
 	assertfatal "github.com/ymz-ncnk/assert/fatal"
 	"github.com/ymz-ncnk/mok"
@@ -18,10 +18,10 @@ func CaseClientNewReader(t *testing.T) NewReaderTestCase {
 	name := "Should successfully create a new reader"
 
 	var (
-		admin  = mocks.NewKafkaAdminMock()
-		af     = mocks.NewKafkaAdminFactoryMock()
+		admin  = mock.NewKafkaAdminMock()
+		af     = mock.NewKafkaAdminFactoryMock()
 		topics = common.DefaultOptions()
-		cf     = mocks.NewKafkaConsumerFactoryMock()
+		cf     = mock.NewKafkaConsumerFactoryMock()
 	)
 
 	af.RegisterCreate(func() (partition.KafkaAdmin, error) { return admin, nil })
@@ -35,7 +35,7 @@ func CaseClientNewReader(t *testing.T) NewReaderTestCase {
 	}).RegisterClose(func() {})
 
 	cf.RegisterCreate(func(nodeID string, partition int, serviceBundle string) (rdr.KafkaConsumer, error) {
-		return mocks.NewKafkaConsumerMock(), nil
+		return mock.NewKafkaConsumerMock(), nil
 	})
 
 	return NewReaderTestCase{

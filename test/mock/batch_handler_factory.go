@@ -1,4 +1,4 @@
-package mocks
+package mock
 
 import (
 	wwrk "github.com/kapbit/repo-kafka-go/partition/write_worker"

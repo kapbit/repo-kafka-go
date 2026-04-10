@@ -168,6 +168,8 @@ github.com/kapbit/kapbit-go v0.0.0-20260410022807-254265437150 h1:P8wEzkCJFSimA7
 github.com/kapbit/kapbit-go v0.0.0-20260410022807-254265437150/go.mod h1:zPttSr8UjAvt7bvmGIcFQctvvL2pMK2DeReYG8yDM34=
 github.com/kapbit/repo-go v0.0.0-20260410025624-8eab9e77965c h1:pdoKG5muIRiB97ooZhTQpG7VtzOd3XO1cJCWHEEA6AQ=
 github.com/kapbit/repo-go v0.0.0-20260410025624-8eab9e77965c/go.mod h1:1l1g60xgytigWocyBPGfKwFQuq+WU+2zHhGybL3vh+Q=
+github.com/kapbit/repo-go v0.0.0-20260410185725-76e2280b7bc2 h1:CPM7NkJtz6AuqPRtnEvfyusnXD2TI5BjukXaDlTpfxo=
+github.com/kapbit/repo-go v0.0.0-20260410185725-76e2280b7bc2/go.mod h1:1l1g60xgytigWocyBPGfKwFQuq+WU+2zHhGybL3vh+Q=
 github.com/kballard/go-shellquote v0.0.0-20180428030007-95032a82bc51 h1:Z9n2FFNUXsshfwJMBgNA0RU6/i7WVaAegv3PtuIHPMs=
 github.com/kballard/go-shellquote v0.0.0-20180428030007-95032a82bc51/go.mod h1:CzGEWj7cYgsdH8dAjBGEr58BoE7ScuLd+fwFZ44+/x8=
 github.com/klauspost/compress v1.17.9 h1:6KIumPrER1LHsvBVuDa0r5xaG0Es51mhhB9BQB2qeMA=

@@ -8,15 +8,15 @@ import (
 	"github.com/kapbit/repo-kafka-go/partition/common"
 	rdr "github.com/kapbit/repo-kafka-go/partition/reader"
 	"github.com/kapbit/repo-kafka-go/test"
-	"github.com/kapbit/repo-kafka-go/test/mocks"
+	"github.com/kapbit/repo-kafka-go/test/mock"
 	"github.com/ymz-ncnk/mok"
 )
 
 func CaseCloseSuccess(t *testing.T) CloseTestCase {
 	var (
 		name     = "Should successfully close consumer"
-		consumer = mocks.NewKafkaConsumerMock()
-		factory  = mocks.NewKafkaConsumerFactoryMock()
+		consumer = mock.NewKafkaConsumerMock()
+		factory  = mock.NewKafkaConsumerFactoryMock()
 	)
 
 	factory.RegisterCreate(
@@ -54,8 +54,8 @@ func CaseCloseSuccess(t *testing.T) CloseTestCase {
 func CaseCloseError(t *testing.T) CloseTestCase {
 	var (
 		name       = "Should return error if consumer close fails"
-		consumer   = mocks.NewKafkaConsumerMock()
-		factory    = mocks.NewKafkaConsumerFactoryMock()
+		consumer   = mock.NewKafkaConsumerMock()
+		factory    = mock.NewKafkaConsumerFactoryMock()
 		closeErr   = fmt.Errorf("close error")
 		wantSubErr = fmt.Errorf("close kafka consumer: %w", closeErr)
 	)

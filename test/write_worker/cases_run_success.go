@@ -10,7 +10,7 @@ import (
 	wwrk "github.com/kapbit/repo-kafka-go/partition/write_worker"
 	wrtr "github.com/kapbit/repo-kafka-go/partition/writer"
 	"github.com/kapbit/repo-kafka-go/test"
-	"github.com/kapbit/repo-kafka-go/test/mocks"
+	"github.com/kapbit/repo-kafka-go/test/mock"
 	asserterror "github.com/ymz-ncnk/assert/error"
 	"github.com/ymz-ncnk/mok"
 )
@@ -20,8 +20,8 @@ func CaseRunSuccess(t *testing.T) RunTestCase {
 
 	var (
 		ctx, cancel = context.WithCancel(t.Context())
-		batchWriter = mocks.NewBatchWriterMock()
-		factory     = mocks.NewBatchHandlerFactoryMock()
+		batchWriter = mock.NewBatchWriterMock()
+		factory     = mock.NewBatchHandlerFactoryMock()
 	)
 
 	factory.RegisterCreate(
@@ -93,8 +93,8 @@ func CaseRunRecovery(t *testing.T) RunTestCase {
 	name := "Should successfully recover after repeated errors"
 
 	var (
-		factory   = mocks.NewBatchHandlerFactoryMock()
-		handler   = mocks.NewBatchWriterMock()
+		factory   = mock.NewBatchHandlerFactoryMock()
+		handler   = mock.NewBatchWriterMock()
 		err       = fmt.Errorf("repeated error")
 		callCount = 0
 	)
@@ -188,9 +188,9 @@ func CaseRunRecreationDrain(t *testing.T) RunTestCase {
 		ctx, cancel = context.WithCancel(t.Context())
 		initialErr  = fmt.Errorf("initial produce fail")
 		factoryErr  = fmt.Errorf("factory fail")
-		bw1         = mocks.NewBatchWriterMock()
-		bw2         = mocks.NewBatchWriterMock()
-		factory     = mocks.NewBatchHandlerFactoryMock()
+		bw1         = mock.NewBatchWriterMock()
+		bw2         = mock.NewBatchWriterMock()
+		factory     = mock.NewBatchHandlerFactoryMock()
 	)
 
 	// 1. Initial creation (success)

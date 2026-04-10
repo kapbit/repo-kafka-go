@@ -8,7 +8,7 @@ import (
 	"github.com/kapbit/repo-kafka-go/partition/common"
 	rdr "github.com/kapbit/repo-kafka-go/partition/reader"
 	"github.com/kapbit/repo-kafka-go/test"
-	"github.com/kapbit/repo-kafka-go/test/mocks"
+	"github.com/kapbit/repo-kafka-go/test/mock"
 	"github.com/ymz-ncnk/mok"
 )
 
@@ -16,7 +16,7 @@ func CaseNewError(t *testing.T) NewTestCase {
 	name := "Should return error if consumer creation fails"
 
 	var (
-		factory   = mocks.NewKafkaConsumerFactoryMock()
+		factory   = mock.NewKafkaConsumerFactoryMock()
 		createErr = fmt.Errorf("create error")
 	)
 
@@ -51,7 +51,7 @@ func CaseOptionsInvalidPollTimeout(t *testing.T) NewTestCase {
 			NodeID:    "node-0",
 			Partition: 0,
 			Common:    common.DefaultOptions(),
-			Factory:   mocks.NewKafkaConsumerFactoryMock(),
+			Factory:   mock.NewKafkaConsumerFactoryMock(),
 			Opts: []rdr.SetOption{
 				rdr.WithLogger(test.NopLogger),
 				rdr.WithKafkaConsumerPollTimeout(0),
@@ -72,7 +72,7 @@ func CaseOptionsInvalidQueryTimeout(t *testing.T) NewTestCase {
 			NodeID:    "node-0",
 			Partition: 0,
 			Common:    common.DefaultOptions(),
-			Factory:   mocks.NewKafkaConsumerFactoryMock(),
+			Factory:   mock.NewKafkaConsumerFactoryMock(),
 			Opts: []rdr.SetOption{
 				rdr.WithLogger(test.NopLogger),
 				rdr.WithKafkaConsumerQueryWatermarksTimeout(-1 * time.Second),
